@@ -65,7 +65,7 @@ pip install -r requirements.txt
 python main.py
 ```
 
-This runs the eight stages in `src/` in order, each in a fresh Python process, and stops at the first
+This runs the eight stages in `code/` in order, each in a fresh Python process, and stops at the first
 stage that fails. Other options:
 
 ```
@@ -82,14 +82,14 @@ and about 20 for the LSTM seed check (stage 06). Stages 07 and 08 take under a m
 
 | Stage | Does | Writes |
 |---|---|---|
-| `src/01_load_data.py` | read the Excel exports, clean them | `data/clean/` |
-| `src/02_prepare_data.py` | CHF portfolio return, targets, lagged features | `data/processed/dataset.csv` |
-| `src/03_volatility_forecasts.py` | rolling forecasts of all six models, 5-day and 1-day targets | `results/vol_forecasts_5d.csv`, `results/vol_forecasts.csv` |
-| `src/04_evaluation.py` | losses, Diebold–Mariano tests, calm vs stress, VaR backtests, robustness | `results/loss_*.csv`, `results/dm_*.csv`, `results/var_backtest.csv` |
-| `src/05_figures_and_tables.py` | every figure and Tables 1–6 of the paper | `figures/`, `tables/` |
-| `src/06_lstm_seed_check.py` | retrains the LSTM with other random seeds (Table 7) | `results/seed_check.csv`, `tables/table7_seed_check.tex` |
-| `src/07_lag_check.py` | Diebold–Mariano tests with 10 and 21 lags (Table 8) | `results/lag_check.csv`, `tables/table8_lag_check.tex` |
-| `src/08_lookahead_check.py` | checks that no model uses future data | `results/lookahead_check.csv` |
+| `code/01_load_data.py` | read the Excel exports, clean them | `data/clean/` |
+| `code/02_prepare_data.py` | CHF portfolio return, targets, lagged features | `data/processed/dataset.csv` |
+| `code/03_volatility_forecasts.py` | rolling forecasts of all six models, 5-day and 1-day targets | `results/vol_forecasts_5d.csv`, `results/vol_forecasts.csv` |
+| `code/04_evaluation.py` | losses, Diebold–Mariano tests, calm vs stress, VaR backtests, robustness | `results/loss_*.csv`, `results/dm_*.csv`, `results/var_backtest.csv` |
+| `code/05_figures_and_tables.py` | every figure and Tables 1–6 of the paper | `figures/`, `tables/` |
+| `code/06_lstm_seed_check.py` | retrains the LSTM with other random seeds (Table 7) | `results/seed_check.csv`, `tables/table7_seed_check.tex` |
+| `code/07_lag_check.py` | Diebold–Mariano tests with 10 and 21 lags (Table 8) | `results/lag_check.csv`, `tables/table8_lag_check.tex` |
+| `code/08_lookahead_check.py` | checks that no model uses future data | `results/lookahead_check.csv` |
 
 ## Project Structure
 
@@ -99,15 +99,14 @@ and about 20 for the LSTM seed check (stage 06). Stages 07 and 08 take under a m
 ├── requirements.txt             # Packages needed to run the code
 ├── main.py                      # Runs the eight stages in order
 ├── paper/                       # The research paper (paper.pdf)
-├── docs/
-│   └── tools_declaration.md     # Declaration of AI tools and code origin (paper appendix)
+├── tools_declaration.md         # Declaration of AI tools and code origin 
 │
 ├── data/
 │   ├── raw/                     # Excel exports from CEDIF, unchanged
 │   ├── clean/                   # The same data as clean CSV files (stage 01)
 │   └── processed/dataset.csv    # Portfolio return, targets and features (stage 02)
 │
-├── src/
+├── code/
 │   ├── 01_load_data.py ... 08_lookahead_check.py   # one stage each
 │   ├── config.py                # Every setting: paths, weights, windows, seeds, thresholds
 │   ├── data.py                  # Reading the Excel exports
