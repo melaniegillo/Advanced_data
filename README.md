@@ -119,7 +119,6 @@ and about 20 for the LSTM seed check (stage 06). Stages 07 and 08 take under a m
 │
 ├── results/                     # CSV outputs of stages 03–08
 ├── figures/                     # The five figures of the paper (stage 05)
-└── tables/                      # The eight LaTeX tables of the paper (stages 05–07)
 ```
 
 ## Models Explained
