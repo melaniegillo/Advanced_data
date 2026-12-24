@@ -54,11 +54,8 @@ forecast moves (see [Checks](#checks)).
 **Prerequisites:** Python 3.10 or newer (the results were produced with Python 3.14) and `pip`.
 
 ```
-cd <project folder>
 pip install -r requirements.txt
 ```
-
-No GPU and nothing beyond the provided workspace is needed.
 
 ## Usage
 
