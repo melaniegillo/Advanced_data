@@ -4,8 +4,6 @@ A Python project that compares a deep-learning model (LSTM) with five classical 
 models for forecasting the volatility and the one-day Value-at-Risk (VaR) of a portfolio held by a
 Swiss investor.
 
-Semester project, Advanced Data Analytics, HEC Lausanne, autumn 2026.
-
 ## Research Question
 
 Does an LSTM forecast the volatility and the Value-at-Risk of a CHF-denominated multi-asset portfolio
@@ -46,9 +44,6 @@ A forecast for day t only uses information known at the close of day t−1:
 - for the 5-day target, the last 4 days of each training window are not used for fitting, because their
   target contains returns from the test period.
 
-Stage 08 checks this directly: it changes all data after a given day and verifies that no earlier
-forecast moves (see [Checks](#checks)).
-
 ## Installation
 
 **Prerequisites:** Python 3.10 or newer (the results were produced with Python 3.14) and `pip`.
@@ -75,9 +70,6 @@ python main.py --only 05    # run one stage
 python src/04_evaluation.py # same thing, run a stage directly
 ```
 
-**Running time:** about 35 minutes on a laptop CPU: about 14 for stages 01–05 (almost all in stage 03)
-and about 20 for the LSTM seed check (stage 06). Stages 07 and 08 take under a minute.
-
 ### Pipeline
 
 | Stage | Does | Writes |
@@ -98,8 +90,8 @@ and about 20 for the LSTM seed check (stage 06). Stages 07 and 08 take under a m
 ├── README.md                    # This file
 ├── requirements.txt             # Packages needed to run the code
 ├── main.py                      # Runs the eight stages in order
-├── paper/                       # The research paper (paper.pdf)
-├── tools_declaration.md         # Declaration of AI tools and code origin 
+├── paper.pdf                    # The research paper
+├── tools_declaration.md         # Declaration of AI tools
 │
 ├── data/
 │   ├── raw/                     # Excel exports from CEDIF, unchanged
@@ -213,18 +205,9 @@ The project has no unit-test suite; instead, three stages check the results them
 
 Stages 01 and 02 also check the data (no missing values, no duplicate dates, positive prices).
 
-### Reproducibility
-
-Random seeds are fixed, so the same machine and library versions give the same numbers on every run.
-On another machine or PyTorch version, small floating-point differences can change the LSTM forecasts,
-because training amplifies them; stage 06 shows how much this matters. The reported results were produced
-with Python 3.14.0 on macOS (Apple silicon), numpy 2.3.4, pandas 2.3.3, scipy 1.17.1,
-scikit-learn 1.10.0, arch 9.0.0, torch 2.15.0, matplotlib 3.10.7, openpyxl 3.1.5.
-
 ## Data
 
-Daily data, 3 January 2005 to 31 December 2025, exported on 2 December 2026 from the university's
-financial data centre (CEDIF) and stored unchanged in `data/raw/`:
+Daily data, 3 January 2005 to 31 December 2025.
 
 | File | Series |
 |---|---|
@@ -237,8 +220,6 @@ which all three ETFs traded are kept (5,283 days). No FX or VIX value is missing
 23 days are lost to the first return and the 22-day averages, leaving 5,260 days from 4 February 2005.
 
 **Limitation:** the ETF prices are not adjusted for dividends, so returns are price returns.
-
-**Licence:** LICENCE_PLACEHOLDER
 
 ## Dependencies
 
@@ -254,7 +235,7 @@ Listed in `requirements.txt`:
 
 ## AI Usage
 
-AI tools were used in this project, as allowed by the course requirements.
+AI tools were used in this project.
 
 - **Claude Code (Anthropic)** wrote and reorganised the Python code from my instructions, suggested the
   5-day target, the robustness checks and the look-ahead test, designed the figures and tables, and
