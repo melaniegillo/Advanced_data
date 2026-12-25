@@ -1,7 +1,7 @@
 """Run the whole project: the eight stage scripts in src/, in order.
 
-Each stage is one file (src/01_load_data.py ... src/08_lookahead_check.py)
-and can also be run on its own, e.g.  python src/04_evaluation.py
+Each stage is one file (code/01_load_data.py ... code/08_lookahead_check.py)
+and can also be run on its own, e.g.  python code/04_evaluation.py
 This file only runs them one after the other, each in a fresh Python process,
 and stops at the first stage that fails.
 
@@ -17,7 +17,7 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-SRC = ROOT / "src"
+CODE = ROOT / "code"
 
 
 def main():
@@ -28,7 +28,7 @@ def main():
     args = parser.parse_args()
 
     # the stage scripts are the files whose name starts with a two-digit number
-    stages = sorted(SRC.glob("[0-9][0-9]_*.py"))
+    stages = sorted(CODE.glob("[0-9][0-9]_*.py"))
 
     if args.list:
         for path in stages:
