@@ -67,7 +67,7 @@ stage that fails. Other options:
 python main.py --list       # show the stages
 python main.py --from 04    # rerun stage 04 and everything after it
 python main.py --only 05    # run one stage
-python src/04_evaluation.py # same thing, run a stage directly
+python code/04_evaluation.py # same thing, run a stage directly
 ```
 
 ### Pipeline
