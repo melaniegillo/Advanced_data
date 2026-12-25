@@ -70,6 +70,8 @@ python main.py --only 05    # run one stage
 python code/04_evaluation.py # same thing, run a stage directly
 ```
 
+Running time: about 35 minutes on a laptop CPU. No GPU, and nothing beyond the provided workspace, is needed.
+
 ### Pipeline
 
 | Stage | Does | Writes |
