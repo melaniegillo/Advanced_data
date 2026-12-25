@@ -1,4 +1,4 @@
-"""Run the whole project: the eight stage scripts in src/, in order.
+"""Run the whole project: the eight stage scripts in code/, in order.
 
 Each stage is one file (code/01_load_data.py ... code/08_lookahead_check.py)
 and can also be run on its own, e.g.  python code/04_evaluation.py
