@@ -259,7 +259,7 @@ Listed in `requirements.txt`:
 
 AI tools were used in this project.
 
-- **Claude Code (Anthropic)** wrote and reorganised the Python code from my instructions, suggested the
+- **Claude Code (Anthropic)** reorganised the Python code from my instructions, suggested the
   5-day target, the robustness checks and the look-ahead test, designed the figures and tables, and
   drafted text for the paper and this README.
 - **GitHub Copilot** gave code completion suggestions while editing.
