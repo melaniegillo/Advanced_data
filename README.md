@@ -13,8 +13,9 @@ Does an LSTM forecast the volatility and the Value-at-Risk of a CHF-denominated 
 - **H2** LSTM-based VaR has coverage closer to the nominal 95% / 99%.
 - **H3** Any advantage of the LSTM is concentrated in high-volatility periods.
 
-**Short answer:** none of the three hypotheses is supported. GARCH forecasts significantly better than
-the LSTM on QLIKE, and this survives every robustness check. See the paper for the details.
+**Short answer:** none of the three hypotheses is supported. For the 5-day target, GARCH forecasts
+significantly better than the LSTM on QLIKE, and this holds without 2020, with other LSTM seeds and with
+more lags. See the paper for the details.
 
 ## Project Overview
 
@@ -64,13 +65,14 @@ This runs the eight stages in `code/` in order, each in a fresh Python process, 
 stage that fails. Other options:
 
 ```
-python main.py --list       # show the stages
-python main.py --from 04    # rerun stage 04 and everything after it
-python main.py --only 05    # run one stage
-python code/04_evaluation.py # same thing, run a stage directly
+python main.py --list        # show the stages
+python main.py --from 04     # rerun stage 04 and everything after it
+python main.py --only 05     # run one stage
+python code/04_evaluation.py # run a stage directly
 ```
 
-Running time: about 35 minutes on a laptop CPU. No GPU, and nothing beyond the provided workspace, is needed.
+**Running time:** about 35 minutes on a laptop CPU. No GPU, and nothing beyond the provided workspace, is
+needed.
 
 ### Pipeline
 
@@ -80,9 +82,9 @@ Running time: about 35 minutes on a laptop CPU. No GPU, and nothing beyond the p
 | `code/02_prepare_data.py` | CHF portfolio return, targets, lagged features | `data/processed/dataset.csv` |
 | `code/03_volatility_forecasts.py` | rolling forecasts of all six models, 5-day and 1-day targets | `results/vol_forecasts_5d.csv`, `results/vol_forecasts.csv` |
 | `code/04_evaluation.py` | losses, Diebold–Mariano tests, calm vs stress, VaR backtests, robustness | `results/loss_*.csv`, `results/dm_*.csv`, `results/var_backtest.csv` |
-| `code/05_figures_and_tables.py` | every figure and Tables 1–6 of the paper | `figures/`, `tables/` |
-| `code/06_lstm_seed_check.py` | retrains the LSTM with other random seeds (Table 7) | `results/seed_check.csv`, `tables/table7_seed_check.tex` |
-| `code/07_lag_check.py` | Diebold–Mariano tests with 10 and 21 lags (Table 8) | `results/lag_check.csv`, `tables/table8_lag_check.tex` |
+| `code/05_figures_and_tables.py` | every figure, and the tables `table1` to `table6` | `figures/`, `tables/` |
+| `code/06_lstm_seed_check.py` | retrains the LSTM with other random seeds | `results/seed_check.csv`, `tables/table7_seed_check.tex` |
+| `code/07_lag_check.py` | Diebold–Mariano tests with 10 and 21 lags | `results/lag_check.csv`, `tables/table8_lag_check.tex` |
 | `code/08_lookahead_check.py` | checks that no model uses future data | `results/lookahead_check.csv` |
 
 ## Project Structure
@@ -93,6 +95,7 @@ Running time: about 35 minutes on a laptop CPU. No GPU, and nothing beyond the p
 ├── requirements.txt             # Packages needed to run the code
 ├── main.py                      # Runs the eight stages in order
 ├── paper.pdf                    # The research paper
+├── Recording.mov                # The presentation
 ├── tools_declaration.md         # Declaration of AI tools
 │
 ├── data/
@@ -111,7 +114,7 @@ Running time: about 35 minutes on a laptop CPU. No GPU, and nothing beyond the p
 │   └── var.py                   # From a variance forecast to a VaR
 │
 ├── results/                     # CSV outputs of stages 03–08
-├── figures/                     # The five figures of the paper (stage 05)
+├── figures/                     # Figures (stage 05)
 ```
 
 ## Models Explained
@@ -182,7 +185,23 @@ After running `main.py`, the main outputs are:
 | Is the LSTM more accurate? (H1) | `tables/table2_vol_losses.tex`, `results/loss_all_5d.csv`, `results/dm_all_5d.csv` |
 | Calm vs stressed days? (H3) | `tables/table3_calm_vs_stress.tex`, `figures/fig3_qlike_by_regime.png` |
 | Is the VaR well calibrated? (H2) | `tables/table4_var_backtest.tex`, `figures/fig4_exceedance_rates.png`, `figures/fig5_var99.png` |
-| Do the results survive? | Tables 5–8 (`table5_robustness.tex` … `table8_lag_check.tex`) |
+| Do the results survive? | `tables/table5_robustness.tex` to `tables/table8_lag_check.tex` |
+
+The numbers in the paper differ from the file names:
+
+| In the paper | File |
+|---|---|
+| Figure 1 | `figures/fig1_portfolio_and_vix.png` |
+| Figure 2 | `figures/fig2_forecasts_2020.png` |
+| Figure 3 | `figures/fig5_var99.png` |
+| Table 1 | `tables/table2_vol_losses.tex` |
+| Table 2 | `tables/table3_calm_vs_stress.tex` |
+| Table 3 | `tables/table4_var_backtest.tex` |
+| Table 4 | `tables/table5_robustness.tex` |
+| Table 5 | `tables/table6_without_2020.tex` |
+| Table 6 | `tables/table8_lag_check.tex` |
+
+The other figures and tables are extra output.
 
 Main findings:
 
@@ -190,8 +209,8 @@ Main findings:
   removing 2020, other LSTM seeds and more lags. HAR-X's lower MSE is not robust.
 - **H3 not supported.** The LSTM's losses are higher on stressed days, but this rests mostly on 2020 and
   is not significant without it.
-- **H2 not supported.** The LSTM's VaR breaches cluster; with Student-t errors, GARCH and GJR-GARCH are
-  the only models that pass both tests at 99%.
+- **H2 not supported.** The LSTM's VaR breaches cluster; with Student-t quantiles, only GARCH, GJR-GARCH
+  and the Gaussian process pass both tests at 99%.
 
 ## Checks
 
@@ -199,8 +218,7 @@ The project has no unit-test suite; instead, three stages check the results them
 
 - **Stage 08, look-ahead check.** Changes every return and VIX value from a given day onward, rebuilds
   the features and refits all six models. Forecasts up to that day must not change, and later ones must.
-  It runs 24 cases (6 models × 2 targets × 2 days) and stops with an error if any fails. Planting a leak
-  (keeping the last 4 training days for the 5-day target) makes it fail, as it should.
+  It runs 24 cases (6 models × 2 targets × 2 days) and stops with an error if any fails.
 - **Stage 06, seed check.** Retrains the LSTM with seeds 3, 4, 5 and 6, 7, 8. Its forecasts move by
   about 10% on a typical day, but every main conclusion holds.
 - **Stage 07, lag check.** Repeats the Diebold–Mariano tests with 10 and 21 lags.
@@ -210,6 +228,8 @@ Stages 01 and 02 also check the data (no missing values, no duplicate dates, pos
 ## Data
 
 Daily data, 3 January 2005 to 31 December 2025.
+
+**Source:** CEDIF
 
 | File | Series |
 |---|---|
