@@ -130,7 +130,7 @@ needed for the one-day VaR and is used as a robustness check.
 ### Rolling estimation
 
 Each model is fitted on its most recent window (1500 days for GARCH, 1000 for HAR and the LSTM, 500 for
-GPR), forecasts the next 21 trading days, and is then refitted. Settings are in `src/config.py`; they
+GPR), forecasts the next 21 trading days, and is then refitted. Settings are in `code/config.py`; they
 were not tuned.
 
 ### The models
